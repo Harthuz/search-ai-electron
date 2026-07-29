@@ -1,0 +1,22 @@
+{
+  "name": "searchai",
+  "version": "1.0.0",
+  "description": "Launcher de IA ultra-rápido inspirado no Spotlight",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev": "tsc && electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "dotenv": "^17.4.2",
+    "electron": "^43.2.0",
+    "playwright": "^1.62.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}

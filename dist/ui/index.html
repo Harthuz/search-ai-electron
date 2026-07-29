@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SearchAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="idle">
+        <!-- Barra de pesquisa (estado idle) -->
+        <div class="search-container" id="searchContainer">
+            <div class="provider-selector">
+                <select id="providerSelect">
+                    <option value="chatgpt">ChatGPT</option>
+                    <option value="claude">Claude</option>
+                </select>
+            </div>
+            <input type="text" id="searchInput" placeholder="Pesquise qualquer coisa..." autocomplete="off" autofocus />
+        </div>
+
+        <!-- Área expandida com webview (estado expanded) -->
+        <div class="expanded-area" id="expandedArea">
+            <div class="connecting-text" id="connectingText">Conectando...</div>
+            <!-- O <webview> será criado dinamicamente pelo renderer.js -->
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
