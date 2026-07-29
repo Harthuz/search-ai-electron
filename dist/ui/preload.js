@@ -1,17 +1,20 @@
 // src/ui/preload.js
-// Preload script: exposição segura de APIs do Electron para o Renderer via contextBridge
+// Bridge segura entre renderer e main process
 
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('searchAI', {
-    // Renderer -> Main: expandir a janela para tela cheia vertical
-    expandWindow: () => ipcRenderer.send('window:expand'),
+    // Renderer -> Main: expandir janela para tela cheia
+    expandWindow: (provider) => ipcRenderer.send('window:expand', { provider }),
 
-    // Renderer -> Main: colapsar a janela para modo barra
-    collapseWindow: () => ipcRenderer.send('window:collapse'),
+    // Renderer -> Main: colapsar janela para barra de pesquisa
+    collapseWindow: (keepSession) => ipcRenderer.send('window:collapse', { keepSession: !!keepSession }),
 
-    // Main -> Renderer: main pede para o renderer colapsar (quando Ctrl+Space com janela expandida)
-    onCollapse: (callback) => {
-        ipcRenderer.on('do:collapse', () => callback());
+    // Renderer -> Main: sessão do webview encerrada
+    sessionEnded: () => ipcRenderer.send('session:ended'),
+
+    // Main -> Renderer: notificação de mudança de estado da janela
+    onStateChange: (callback) => {
+        ipcRenderer.on('state:change', (_event, data) => callback(data));
     },
 });
